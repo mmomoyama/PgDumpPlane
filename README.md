@@ -114,9 +114,7 @@ understand the guard. Set `UsePsqlRestrict = false` for other SQL clients.
 
 ## Current scope
 
-The package supports PostgreSQL 12 through 19. PostgreSQL 19 support is based
-on PostgreSQL 19 RC 1 and should be treated as preview support until the
-final PostgreSQL 19 release. The package writes:
+The package supports PostgreSQL 12 through 19. The package writes:
 
 - user schemas and extensions;
 - enum types and routines;
@@ -129,7 +127,7 @@ final PostgreSQL 19 release. The package writes:
 - ownership and explicit object or column privileges for schemas, enum types,
   routines, tables, views, and sequences.
 
-See the [PostgreSQL 19 RC 1 source review](docs/postgresql-19-rc1-review.md)
+See the [PostgreSQL 19.0 source review](docs/postgresql-19.0-review.md)
 for the upstream changes checked and local verification results.
 
 Extension statements omit an explicit `VERSION`, so the destination server
@@ -193,12 +191,12 @@ server's major version:
 | 16 | PostgreSQL 16 catalog-compatible output |
 | 17 | `transaction_timeout` session and restore settings |
 | 18 | Virtual generated columns and named/`NO INHERIT` NOT NULL constraints |
-| 19 RC 1 | PostgreSQL 19 catalog-compatible output; `standard_conforming_strings` is forced on while reading catalog definitions; constraint-backed index statistics targets are preserved, matching the RC 1 `pg_dump` fix |
+| 19 | PostgreSQL 19 catalog-compatible output, including quoted named NOT NULL constraints and constraint-backed index statistics targets. Catalog definitions are read with `standard_conforming_strings` enabled. |
 
 Constraint syntax introduced by newer releases is retained through
 `pg_get_constraintdef()`. Servers older than 12 and newer than 19 are rejected
 instead of risking an invalid dump. CI runs the integration test against every
-PostgreSQL major version from 12 through 18 and PostgreSQL 19 RC 1.
+PostgreSQL major version from 12 through 19.
 
 This is not yet a byte-for-byte or feature-complete replacement for native
 `pg_dump`. The library does not dump comments, domains, standalone composite

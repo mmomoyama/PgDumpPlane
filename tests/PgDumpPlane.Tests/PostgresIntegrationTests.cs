@@ -316,6 +316,7 @@ public sealed class PostgresIntegrationTests
     [Theory]
     [InlineData("19beta4")]
     [InlineData("19rc1")]
+    [InlineData("19.0")]
     public async Task RestoreAsync_DowngradesNewerDumpToConnectedServer(string sourceVersion)
     {
         // 接続文字列が未指定ならDB検証は実行せず戻ります。実機検証には環境変数が必要です。
@@ -613,7 +614,7 @@ public sealed class PostgresIntegrationTests
             {
                 await using var version18Setup = new NpgsqlCommand($"""
                     CREATE TABLE {qualifiedSchema}.generated_feature (
-                        source integer CONSTRAINT source_required NOT NULL,
+                        source integer CONSTRAINT "Source Required" NOT NULL,
                         doubled integer GENERATED ALWAYS AS (source * 2)
                     );
                     INSERT INTO {qualifiedSchema}.generated_feature (source) VALUES (7);
@@ -689,7 +690,7 @@ public sealed class PostgresIntegrationTests
             }
             if (serverMajor >= 18)
             {
-                Assert.Contains("CONSTRAINT \"source_required\" NOT NULL", script);
+                Assert.Contains("CONSTRAINT \"Source Required\" NOT NULL", script);
                 Assert.Contains("GENERATED ALWAYS AS ((source * 2))", script);
             }
 
